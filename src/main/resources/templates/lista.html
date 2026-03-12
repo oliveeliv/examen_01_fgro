@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Hoteles</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; display: inline-block; }
+        .btn-nuevo { background-color: #28a745; color: white; margin-bottom: 10px; }
+        .btn-editar { background-color: #ffc107; color: black; }
+        .btn-eliminar { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Administración de Hoteles</h1>
+
+<a th:href="@{/Hoteles/nuevo}" class="btn btn-nuevo">Agregar Nuevo Hotel</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Ciudad</th>
+        <th>Estrellas</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="hotel : ${hoteles}">
+        <td th:text="${hotel.id}"></td>
+        <td th:text="${hotel.nombre}"></td>
+        <td th:text="${hotel.ciudad}"></td>
+        <td th:text="${hotel.estrellas}"></td>
+        <td th:text="${hotel.telefono}"></td>
+        <td>
+            <a th:href="@{/Hoteles/editar/{id}(id=${hotel.id})}" class="btn btn-editar">Editar</a>
+            <a th:href="@{/Hoteles/eliminar/{id}(id=${hotel.id})}" class="btn btn-eliminar">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
